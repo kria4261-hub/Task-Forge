@@ -7,25 +7,32 @@ function Tasks({ta, setBtn})
     const [txt, setTxt]= useState('')
     const [ser, setSer]= useState('')
 
+    const [des, setDes]= useState('')
+    const [ddl, setDdl]= useState('')
+
     const handleEdit= (index)=>{
         setEd(index.id)
         setTxt(index.title)
+        setDes(index.desc)
+        setDdl(index.dedline)
     }
 
     const handleUpd=async()=>{
         const itm=ta.find((t)=> t.id === ed)
         try {
-            const res = await fetch(`http://localhost:8000/task/${itm.id}`, {
+            const res = await fetch(`http://localhost:8000/task/tasks/${itm.id}`, {
             method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ title: txt, desc: itm.desc, stats: itm.stat === 'compl', dedline: itm.dedl  }),
+            headers: { "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("access")}`,
+             },
+            body: JSON.stringify({ title: txt, desc: des, stats: itm.stat === 'compl', dedline: ddl  }),
             });
             if (!res.ok) throw new Error("Failed to save");
     
 
             setBtn((prev)=>
                 prev.map((p)=>
-                    (p.id=== ed ? {...p, title:txt}: p)
+                    (p.id=== ed ? {...p, title:txt, desc: des, dedline: ddl}: p)
                 )
             )
             setEd(null)
@@ -40,8 +47,11 @@ function Tasks({ta, setBtn})
 
     const handleDel=async (id)=>{
         try{
-            const resp= await fetch(`http://localhost:8000/task/${id}`,{
-                method:'DELETE'
+            const resp= await fetch(`http://localhost:8000/task/tasks/${id}`,{
+                method:'DELETE',
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("access")}`,
+                },
             })
             if (!resp.ok) throw new Error("Failed to delete");
 
@@ -65,7 +75,13 @@ function Tasks({ta, setBtn})
             {ed !== null && (
                 <div>
                     <p>Edit Task</p>
+                    <label>Title</label>
                     <input value={txt} onChange={(e)=>setTxt(e.target.value)}/>
+                    <label>Description</label>
+                    <input value={des} onChange={(e)=>setDes(e.target.value)} />
+                    <label>Deadline</label>
+                    <input type='date' value={ddl} onChange={(e)=>setDdl(e.target.value)}/>
+                    
                     <button onClick={handleUpd}>Update</button>
                 </div>
             )}

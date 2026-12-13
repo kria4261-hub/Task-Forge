@@ -7,11 +7,17 @@ function Projects({pd, setSub})
     const [temp, setTemp]= useState(null)
 
     const [tx, setTx]= useState('')
+    const [ded, setDed]= useState('')
+
+    const [add, setAdd]= useState(false)
 
     const handleDel=async (index)=>{
         try{
-            const resp= await fetch(`http://localhost:8000/project/${index}`, {
-                method: 'DELETE'
+            const resp= await fetch(`http://localhost:8000/task/project/${index}`, {
+                method: 'DELETE',
+                headers: {
+                    Authorization: `Bearer ${localStorage.getItem("access")}`,
+                },
             })
             if (!resp.ok) throw new Error('Failed to delete')
             setSub((res)=>(res.filter((item)=> item.id !== index)))
@@ -27,6 +33,7 @@ function Projects({pd, setSub})
         setTemp({
             ttl: item.title,
             tasks: (item.task ?? []).join('\n'),
+            datl: item.dedline
         })
         
     }
@@ -38,16 +45,19 @@ function Projects({pd, setSub})
     const handleUpd=async ()=>{
         const title= temp.ttl
         const task= temp.tasks.split('\n')
+        const dedl= temp.datl
         try{
-            const resp= await fetch(`http://localhost:8000/project/${ed}`, {
+            const resp= await fetch(`http://localhost:8000/task/project/${ed}`, {
                 method: 'PATCH',
-                headers: {'Content-Type':'application/json'},
-                body: JSON.stringify({title, task})
+                headers: {'Content-Type':'application/json',
+                    Authorization: `Bearer ${localStorage.getItem("access")}`,
+                },
+                body: JSON.stringify({title, task,dedline:dedl })
             })
             if (!resp.ok) throw new Error('Failed to Edit')
             setSub((prev)=>
             prev.map((p)=>
-            (p.id === ed ?  {...p, title , task} : p)
+            (p.id === ed ?  {...p, title , task, dedl} : p)
                 )
             )
             setEd(null)     
@@ -63,9 +73,11 @@ function Projects({pd, setSub})
         const item= pd.find((f)=>f.id === pid)
         const task= item.task.filter((_,j)=> j!== index )
         try{
-            const resp= await fetch(`http://localhost:8000/project/${pid}`, {
+            const resp= await fetch(`http://localhost:8000/task/project/${pid}`, {
                 method:'PATCH',
-                headers:{'Content-Type':'application/json'},
+                headers:{'Content-Type':'application/json',
+                    Authorization: `Bearer ${localStorage.getItem("access")}`,
+                },
                 body:JSON.stringify({task})
 
             })
@@ -87,8 +99,12 @@ function Projects({pd, setSub})
             {ed !== null &&(
                 <div>
                     <p>Edit</p>
+                    <label>Title</label>
                     <input name='ttl' value={temp.ttl} onChange={handleChange} />
+                    <label>Tasks</label>
                     <textarea name="tasks" value={temp.tasks} onChange={handleChange} />
+                    <label>Deadline</label>
+                    <input type="date" name="datl" value={temp.datl} onChange={handleChange}  />
                     
                     <button onClick={handleUpd}>Update</button>
                 </div>
@@ -99,6 +115,7 @@ function Projects({pd, setSub})
                     <strong>{s.title} </strong>
                     <button onClick={()=>handleDel(s.id)}>Completed</button>
                     <button onClick={()=>handleEdit(s.id)}>Edit</button>
+                    <button onClick={()=>setAdd(true)}>Add User</button>
 
                     <ul>
                     {(s.task??[]).map((t,j)=> <div key={j}><li>{t}
@@ -107,6 +124,8 @@ function Projects({pd, setSub})
                     </ul>
                 </div>
             )}
+
+            
         </>
     );
 }

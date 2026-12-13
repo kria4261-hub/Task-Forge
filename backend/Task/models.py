@@ -1,5 +1,6 @@
 import uuid
 from django.db import models
+from django.conf import settings
 
 class mainModel(models.Model):
     id= models.UUIDField(primary_key= True,
@@ -10,6 +11,7 @@ class mainModel(models.Model):
     desc= models.TextField()
     stats= models.BooleanField(default= False)
     dedline= models.DateField()
+    owner= models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.title
@@ -21,6 +23,7 @@ class projModel(models.Model):
     task= models.JSONField(default=list)
     stats= models.BooleanField(default= False)
     dedline= models.DateField()
+    owner= models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
 
     def __str__(self):
         return self.title

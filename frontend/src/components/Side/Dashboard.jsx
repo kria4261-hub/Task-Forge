@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import './Dashboard.css';
 function Dashboard({ btn, setBtn, sub, setSub})
 {
     const [tsk ,setTsk]= useState(false)
@@ -35,9 +34,11 @@ function Dashboard({ btn, setBtn, sub, setSub})
 
     const handleBtn=async()=>{
         try {
-            const res = await fetch("http://localhost:8000/", {
+            const res = await fetch("http://localhost:8000/task/", {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers: { "Content-Type": "application/json",
+                Authorization: `Bearer ${localStorage.getItem("access")}`,
+             },
             body: JSON.stringify({ title: task, desc: desc, stats: stat === 'compl', dedline: dedl  }),
             });
             if (!res.ok) throw new Error("Failed to save");
@@ -57,9 +58,11 @@ function Dashboard({ btn, setBtn, sub, setSub})
 
     const handleS= async()=>{
         try{
-            const resp= await fetch('http://localhost:8000/project',{
+            const resp= await fetch('http://localhost:8000/task/project',{
                 method:'POST',
-                headers:{'Content-Type': 'application/json'},
+                headers:{'Content-Type': 'application/json',
+                    Authorization: `Bearer ${localStorage.getItem("access")}`,
+                },
                 body:JSON.stringify({title:ttl, task:ad , stats: pstat == 'compl', dedline:pdedl})
             })
             if (!resp.ok){

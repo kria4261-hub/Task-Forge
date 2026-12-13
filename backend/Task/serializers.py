@@ -9,4 +9,4 @@ class TaskSerializer(serializers.ModelSerializer):
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model=projModel
-        fields= ['id','title','task','stats','dedline']
+        fields= ["id", "title","task","stats","dedline"]
