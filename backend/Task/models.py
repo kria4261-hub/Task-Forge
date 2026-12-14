@@ -23,7 +23,8 @@ class projModel(models.Model):
     task= models.JSONField(default=list)
     stats= models.BooleanField(default= False)
     dedline= models.DateField()
-    owner= models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
+    owner= models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name='owned_prj',)
+    members= models.ManyToManyField(settings.AUTH_USER_MODEL, blank=True, related_name='shared_prj',)
 
     def __str__(self):
         return self.title

@@ -1,5 +1,6 @@
 import { useState } from "react"
 import Search from "./Search"
+import AddUser from "./AddUser"
 
 function Projects({pd, setSub})
 {
@@ -115,7 +116,7 @@ function Projects({pd, setSub})
                     <strong>{s.title} </strong>
                     <button onClick={()=>handleDel(s.id)}>Completed</button>
                     <button onClick={()=>handleEdit(s.id)}>Edit</button>
-                    <button onClick={()=>setAdd(true)}>Add User</button>
+                    <AddUser index={s.id} />
 
                     <ul>
                     {(s.task??[]).map((t,j)=> <div key={j}><li>{t}
