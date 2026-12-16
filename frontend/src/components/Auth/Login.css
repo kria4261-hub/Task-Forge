@@ -1,0 +1,63 @@
+.main{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    flex-wrap: wrap;
+    font-family: sans-serif;
+}
+
+.home{
+    min-width: 400px;
+    min-height: 450px;
+    border-radius: 20px;
+    padding: 40px;
+    background-color: rgb(236, 236, 241);
+    border-color: gray;
+}
+
+.header{
+    text-align: center;
+    font-size:xx-large;
+    font-weight: bolder;
+}
+
+.logfrm{
+    font-size: larger;
+    font-weight: lighter;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ip{
+    border-radius: 10px;
+    border-style: none;
+    min-height: 40px;
+    min-width: 400px;
+}
+
+.subm{
+    border-radius: 10px;
+    min-height: 40px;
+    min-width: 50px;
+    font-size: 15px;
+    border-style: none;
+    cursor: pointer;
+    color: white;
+    background-color: rgb(39, 52, 105);
+}
+
+.fpwd{
+    display: flex;
+    flex-direction: row-reverse;
+    font-size: small;
+    color: blue;
+    text-decoration: underline;
+}
+
+.foot{
+    text-align: center;
+    padding-top: 12px;
+}

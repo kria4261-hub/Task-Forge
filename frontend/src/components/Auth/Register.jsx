@@ -1,6 +1,5 @@
 import { useState } from "react";
 import {useNavigate, Link} from 'react-router-dom';
-
 function Register()
 {
     const [uname, setUname]= useState('');
@@ -40,24 +39,26 @@ function Register()
     }
 
     return (
-        <>
-            <p>Register for new user</p>
+        <div className="main">
+            <div className="home">
+            <p className="header">Register</p>
 
-            <form onSubmit={handleSubmit}>
+            <form onSubmit={handleSubmit} className="logfrm">
                 <label>Email</label>
-                <input type="email" value={email} onChange={(e)=>setEmail(e.target.value)} required />
+                <input className="ip" type="email" value={email} onChange={(e)=>setEmail(e.target.value)} required />
                 <label>Username</label>
-                <input type="text" value={uname} onChange={(e)=>setUname(e.target.value)} required />
+                <input className="ip" type="text" value={uname} onChange={(e)=>setUname(e.target.value)} required />
                 <label>Create Password</label>
-                <input type="password" value={pwd} onChange={(e)=>setPwd(e.target.value)} required />
+                <input className="ip" type="password" value={pwd} onChange={(e)=>setPwd(e.target.value)} required />
                 <label>Confirm Password</label>
-                <input type="password" value={cpwd} onChange={(e)=>setCpwd(e.target.value)} required />
+                <input className="ip" type="password" value={cpwd} onChange={(e)=>setCpwd(e.target.value)} required />
 
                 {err && <p role="alert">{err}</p> }
-                <button>Submit</button>
+                <button className="subm">Submit</button>
             </form>
-            <p>Already have an account? <Link to="/login">Login</Link></p>
-        </>
+            <p className="foot">Already have an account? <Link to="/login">Login</Link></p>
+            </div>
+        </div>
     );
 }
 

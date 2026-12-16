@@ -1,0 +1,32 @@
+.all{
+    display: flex;
+    background-color: rgb(228, 217, 255);
+}
+
+.side{
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    min-width: 180px;
+    background-color: rgb(39, 52, 105);
+}
+
+#l{
+    font-family: sans-serif;
+    font-size: medium;
+    padding: 20px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 2px solid rgb(30, 39, 73);
+}
+
+.btn{
+    background: none;
+    border: none;
+    color: white;
+    font-family: sans-serif;
+    font-size: medium;
+    text-align: left;
+    padding: 20px;
+    cursor: pointer;
+}

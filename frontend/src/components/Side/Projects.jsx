@@ -1,6 +1,6 @@
 import { useState } from "react"
 import Search from "./Search"
-import AddUser from "./AddUser"
+import ProjectTask from "./ProjectTask"
 
 function Projects({pd, setSub})
 {
@@ -33,7 +33,6 @@ function Projects({pd, setSub})
         setEd(idx)
         setTemp({
             ttl: item.title,
-            tasks: (item.task ?? []).join('\n'),
             datl: item.dedline
         })
         
@@ -45,7 +44,6 @@ function Projects({pd, setSub})
     
     const handleUpd=async ()=>{
         const title= temp.ttl
-        const task= temp.tasks.split('\n')
         const dedl= temp.datl
         try{
             const resp= await fetch(`http://localhost:8000/task/project/${ed}`, {
@@ -53,12 +51,12 @@ function Projects({pd, setSub})
                 headers: {'Content-Type':'application/json',
                     Authorization: `Bearer ${localStorage.getItem("access")}`,
                 },
-                body: JSON.stringify({title, task,dedline:dedl })
+                body: JSON.stringify({title,dedline:dedl })
             })
             if (!resp.ok) throw new Error('Failed to Edit')
             setSub((prev)=>
             prev.map((p)=>
-            (p.id === ed ?  {...p, title , task, dedl} : p)
+            (p.id === ed ?  {...p, title , dedline: dedl} : p)
                 )
             )
             setEd(null)     
@@ -102,8 +100,6 @@ function Projects({pd, setSub})
                     <p>Edit</p>
                     <label>Title</label>
                     <input name='ttl' value={temp.ttl} onChange={handleChange} />
-                    <label>Tasks</label>
-                    <textarea name="tasks" value={temp.tasks} onChange={handleChange} />
                     <label>Deadline</label>
                     <input type="date" name="datl" value={temp.datl} onChange={handleChange}  />
                     
@@ -114,15 +110,11 @@ function Projects({pd, setSub})
             {res.map((s)=>
                 <div key={s.id}>
                     <strong>{s.title} </strong>
+                    <span>{s.dedline}</span>
                     <button onClick={()=>handleDel(s.id)}>Completed</button>
                     <button onClick={()=>handleEdit(s.id)}>Edit</button>
-                    <AddUser index={s.id} />
 
-                    <ul>
-                    {(s.task??[]).map((t,j)=> <div key={j}><li>{t}
-                        <button onClick={()=>handleDelTask(s.id,j)}>Done</button>
-                    </li></div>)}
-                    </ul>
+                    <ProjectTask pid={s.id} />
                 </div>
             )}
 

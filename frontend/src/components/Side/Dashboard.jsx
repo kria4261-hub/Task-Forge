@@ -3,7 +3,6 @@ function Dashboard({ btn, setBtn, sub, setSub})
 {
     const [tsk ,setTsk]= useState(false)
     const [prj, setPrj]= useState(false)
-    const [ad, setAd]= useState([])
 
     const [task, setTask]= useState('')
     const [desc, setDesc]= useState('')
@@ -24,14 +23,7 @@ function Dashboard({ btn, setBtn, sub, setSub})
         setPrj(true)
     }
 
-    const handleAdd= ()=>{
-        setAd([...ad, ''])
-    }
-
-    const handleTaskChange=(indx, value)=>{
-        setAd((prev)=>prev.map((t,i)=>(i=== indx ? value: t )))
-    }
-
+    
     const handleBtn=async()=>{
         try {
             const res = await fetch("http://localhost:8000/task/", {
@@ -63,7 +55,7 @@ function Dashboard({ btn, setBtn, sub, setSub})
                 headers:{'Content-Type': 'application/json',
                     Authorization: `Bearer ${localStorage.getItem("access")}`,
                 },
-                body:JSON.stringify({title:ttl, task:ad , stats: pstat == 'compl', dedline:pdedl})
+                body:JSON.stringify({title:ttl,  stats: pstat == 'compl', dedline:pdedl})
             })
             if (!resp.ok){
                 console.error(resp.status, await resp.text());
@@ -71,7 +63,6 @@ function Dashboard({ btn, setBtn, sub, setSub})
 
             const data= await resp.json()
             setSub((prev)=>[...prev, data])
-            setAd([])
             setTtl("")
             psetStat('inprog')
             psetDedl('')
@@ -83,9 +74,9 @@ function Dashboard({ btn, setBtn, sub, setSub})
     }
     return(
         <>      
-                <div className="body">
+                <div >
                     <h1>Dashboard</h1>
-                    <div className="main" >
+                    <div >
                         <p className="id1">Total tasks: {btn.length}</p>
                         <p className="id1">Tasks pending: {btn.filter(t=> !t.stats).length}</p>
 
@@ -124,13 +115,6 @@ function Dashboard({ btn, setBtn, sub, setSub})
                     <>
                         <p>Project Title</p>
                         <input value={ttl} onChange={(e)=>setTtl(e.target.value)}/>
-                        <button onClick={handleAdd}>Add tasks</button>
-                        {ad.map((value, i)=> (
-                            <div key={i}>
-                                <p>Enter tasks</p>
-                                <input value={value} onChange={(e)=>handleTaskChange(i, e.target.value)} />
-                            </div>
-                        ))}
                         <select value={pstat} onChange={(e)=> psetStat(e.target.value)}>
                             <option value='inprog'>In Progress</option>
                             <option value='compl'>Completed</option>

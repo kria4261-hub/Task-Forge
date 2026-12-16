@@ -4,6 +4,7 @@ import Dashboard from "../Side/Dashboard.jsx";
 import Tasks from "../Side/Tasks.jsx";
 import Projects from "../Side/Projects.jsx";
 import Setting from "../Side/Setting.jsx";
+import './Layout.css';
 
 function Layout()
 {
@@ -47,11 +48,11 @@ function Layout()
                   <div className='all'>
                       <nav className='side'>
                       
-                          <Link to="/" id='l1'>Dashboard</Link>
-                          <Link to="/t" id='l2'>Tasks</Link>
-                          <Link to="/p" id='l3'>Projects</Link>
-                          <Link to="/s" className='set' id='l4'>Settings</Link>
-                          <button onClick={handleOut}>Logout</button>
+                          <Link to="/" id='l'>Dashboard</Link>
+                          <Link to="/t" id='l'>Tasks</Link>
+                          <Link to="/p" id='l'>Projects</Link>
+                          <Link to="/s" className='set' id='l'>Settings</Link>
+                          <button onClick={handleOut} className="btn">Logout</button>
                       </nav>
 
                       <Routes>

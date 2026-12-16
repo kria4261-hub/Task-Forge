@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from . models import mainModel, projModel
+from . models import mainModel, projModel, TaskItem
 
 class TaskSerializer(serializers.ModelSerializer):
     class Meta:
@@ -9,4 +9,12 @@ class TaskSerializer(serializers.ModelSerializer):
 class ProjectSerializer(serializers.ModelSerializer):
     class Meta:
         model=projModel
-        fields= ["id", "title","task","stats","dedline"]
+        fields= ["id", "title","stats","dedline"]
+
+    def get_is_owner(self, project):
+        return project.owner == self.context['request'].user
+
+class TaskItemSerializer(serializers.ModelSerializer):
+    class Meta:
+        model= TaskItem
+        fields= ['id', 'title']

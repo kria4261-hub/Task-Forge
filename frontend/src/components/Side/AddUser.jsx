@@ -39,10 +39,6 @@ function AddUser({index})
                     <label>Email</label>
                     <input type="email" value={mail} onChange={(e)=>setMail(e.target.value)} />
                     <label>Role</label>
-                    <select value={role} onChange={(e)=>setRole(e.target.value)}>
-                        <option value='edit'>Editor</option>
-                        <option value='viewonly'>View Only</option>
-                    </select>
                     <button onClick={handleSub}>Confirm</button>
                     <p>{msg}</p>
                 </>

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import {useNavigate, Link } from 'react-router-dom'
+import './Login.css';
 
 function Login()
 {
@@ -27,26 +28,29 @@ function Login()
 
         }
         catch{
-            setErr('Invalid creds');
+            setErr('Invalid credentials');
         }
         
     }
 
 
     return(
-        <>
-            <p>Login</p>
-            <form onSubmit={submitBtn}>
-                <label>Username</label>
-                <input value={unm} onChange={(e)=>setunm(e.target.value)} />
-                <label>Password</label>
-                <input type="password" value={pwd} onChange={(e)=>setpwd(e.target.value)}/>
-                <button>Submit</button>
+        <div className="main">
+            <div className="home">
+                <p className="header">Login</p>
+                <form onSubmit={submitBtn} className="logfrm">
+                    <label>Username</label>
+                    <input className="ip" value={unm} onChange={(e)=>setunm(e.target.value)} />
+                    <label>Password</label>
+                    <input className="ip" type="password" value={pwd} onChange={(e)=>setpwd(e.target.value)}/>
+                    <text className="fpwd">Forgot Password ?</text>
+                    <button className="subm">Submit</button>
 
-                {err && <p role="alert" >{err}</p>}
-            </form>
-            <p>No account? <Link to="/register">Register</Link></p>
-        </>
+                    {err && <p role="alert"  style={{color:'red'}}>{err}</p>}
+                </form>
+                <p className="foot">No account? <Link to="/register">Register</Link></p>
+            </div>
+        </div>
     )
 }
 export default Login;
